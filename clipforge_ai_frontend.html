@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>ClipForge AI — Gaming highlights, made simple</title>
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--ink:#172033;--muted:#778198;--line:#e7eaf0;--blue:#5267e8;--blue2:#4054d8;--soft:#eef1ff;--green:#16845b;--shadow:0 12px 35px rgba(27,39,73,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}.wrap{max-width:880px;margin:auto;padding:0 18px 48px}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#fff;padding:0 max(18px,calc((100vw - 844px)/2))}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.5px}.logo{width:34px;height:34px;border-radius:11px;background:var(--blue);color:white;display:grid;place-items:center;font-size:17px}
+.pill{font-size:12px;color:#59647a;background:#f2f4f8;border:1px solid var(--line);padding:6px 10px;border-radius:99px}
+.hero{text-align:center;padding:38px 0 25px}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}
+h1{font-size:clamp(29px,6vw,43px);line-height:1.12;letter-spacing:-1.7px;margin:10px 0}.hero p{color:var(--muted);max-width:510px;margin:0 auto}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.tabs{display:flex;gap:8px;margin-bottom:18px}.tab{border:1px solid var(--line);background:#fff;color:var(--muted);padding:9px 13px;border-radius:10px;cursor:pointer;font-weight:650}.tab.active{background:var(--soft);border-color:#dce1ff;color:var(--blue)}
+.label{display:block;font-size:13px;font-weight:750;margin:0 0 8px}.urlbox{display:flex;gap:9px}.urlbox input{flex:1;min-width:0;border:1px solid var(--line);border-radius:11px;padding:13px 14px;outline:none;background:#fff}.urlbox input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #5267e81a}
+.primary{border:0;background:var(--blue);color:white;font-weight:750;padding:13px 18px;border-radius:11px;cursor:pointer}.primary:active{background:var(--blue2)}.primary:disabled{opacity:.5;cursor:not-allowed}
+.upload{border:1.5px dashed #cbd2e1;background:#fbfcff;border-radius:13px;padding:23px;text-align:center;cursor:pointer}.upload strong{display:block;margin:5px 0}.upload small{color:var(--muted)}.upload input{display:none}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:17px}.field{background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:11px 12px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.field select{width:100%;border:0;background:transparent;color:var(--ink);font-weight:650;outline:none}
+.generate{width:100%;margin-top:18px;padding:14px}.note{color:var(--muted);font-size:12px;text-align:center;margin:12px 0 0}
+.status{display:none;margin-top:15px;padding:12px 13px;border-radius:11px;background:#fff8e8;color:#765515;font-size:13px}.status.show{display:block}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:29px 2px 12px}.section-title h2{font-size:16px;margin:0}.section-title span{font-size:12px;color:var(--muted)}
+.empty{border:1px solid var(--line);border-radius:16px;background:#fff;padding:25px 16px;text-align:center;color:var(--muted)}.empty .icon{font-size:26px;margin-bottom:6px}.empty strong{display:block;color:var(--ink);margin-bottom:3px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}.step{padding:13px 12px;border:1px solid var(--line);border-radius:13px;background:#fff}.num{width:25px;height:25px;border-radius:8px;background:var(--soft);color:var(--blue);font-size:12px;font-weight:800;display:grid;place-items:center;margin-bottom:8px}.step b{font-size:12px;display:block}.step small{font-size:11px;color:var(--muted)}
+footer{text-align:center;color:#9aa2b2;font-size:11px;margin-top:30px}
+@media(max-width:560px){header{height:62px}.hero{padding:30px 0 21px}.panel{padding:15px;border-radius:16px}.urlbox{flex-direction:column}.urlbox .primary{width:100%}.options{gap:8px}.steps{gap:7px}.step{padding:10px 8px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">▶</div>ClipForge AI</div><div class="pill">Early preview</div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">AI gaming highlights</div><h1>Turn long streams into<br>short, shareable clips.</h1><p>Drop in a video source and let AI help find the moments worth sharing.</p></section>
+<section class="panel">
+  <div class="tabs"><button class="tab active" id="urlTab" type="button">Video link</button><button class="tab" id="fileTab" type="button">Upload video</button></div>
+  <div id="urlPanel">
+    <label class="label" for="videoUrl">YouTube or supported video URL</label>
+    <div class="urlbox"><input id="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="url"><button class="primary" id="checkBtn" type="button">Use this link</button></div>
+    <p class="note" style="text-align:left">Link mode requires a supported, authorised source connector. A YouTube link alone does not provide downloadable video data.</p>
+  </div>
+  <div id="filePanel" hidden>
+    <label class="label">Upload a video you own or have permission to use</label>
+    <label class="upload" for="videoFile"><div style="font-size:25px">⇧</div><strong id="fileName">Choose a video file</strong><small>MP4, MOV or WebM · Upload limits depend on the server</small><input id="videoFile" type="file" accept="video/mp4,video/quicktime,video/webm"></label>
+  </div>
+  <div class="options">
+    <div class="field"><label for="clipCount">Number of clips</label><select id="clipCount"><option>2</option><option selected>3</option><option>4</option></select></div>
+    <div class="field"><label for="clipLength">Clip length</label><select id="clipLength"><option>20–40 seconds</option><option selected>20–60 seconds</option><option>30–90 seconds</option></select></div>
+    <div class="field"><label for="aspect">Output format</label><select id="aspect"><option selected>Vertical 9:16</option><option>Original aspect ratio</option></select></div>
+    <div class="field"><label for="captions">Subtitles</label><select id="captions"><option selected>Auto captions</option><option>No captions</option></select></div>
+  </div>
+  <button class="primary generate" id="generateBtn" type="button">✨ Generate highlights</button>
+  <div class="status show" id="status" role="status">Frontend preview only: connect the PeakCut backend before generating clips. No video has been uploaded or processed.</div>
+</section>
+<div class="section-title"><h2>Your clips</h2><span id="clipCountLabel">0 generated</span></div>
+<div class="empty"><div class="icon">▣</div><strong>Your highlights will appear here</strong><span>Generated clips, previews and download buttons will show up after the backend is connected.</span></div>
+<div class="steps">
+  <div class="step"><div class="num">1</div><b>Add a source</b><small>Link or video file</small></div>
+  <div class="step"><div class="num">2</div><b>AI finds moments</b><small>Highlight detection</small></div>
+  <div class="step"><div class="num">3</div><b>Export clips</b><small>Captions + MP4</small></div>
+</div>
+<footer>ClipForge AI · Frontend prototype · Backend not connected</footer>
+</main>
+<script>
+const urlTab=document.getElementById('urlTab'),fileTab=document.getElementById('fileTab');
+const urlPanel=document.getElementById('urlPanel'),filePanel=document.getElementById('filePanel');
+function mode(file){urlTab.classList.toggle('active',!file);fileTab.classList.toggle('active',file);urlPanel.hidden=file;filePanel.hidden=!file}
+urlTab.addEventListener('click',()=>mode(false));fileTab.addEventListener('click',()=>mode(true));
+document.getElementById('videoFile').addEventListener('change',e=>{const f=e.target.files[0];document.getElementById('fileName').textContent=f?f.name:'Choose a video file'});
+const status=document.getElementById('status');
+document.getElementById('checkBtn').addEventListener('click',()=>{const v=document.getElementById('videoUrl').value.trim();status.textContent=v?'Link captured in the interface. Backend/source access is not connected yet, so no processing has started.':'Please paste a video URL first.';status.classList.add('show')});
+document.getElementById('generateBtn').addEventListener('click',()=>{const isFile=!filePanel.hidden;const f=document.getElementById('videoFile').files[0];const v=document.getElementById('videoUrl').value.trim();if(isFile&&!f){status.textContent='Choose a video file first.';return}if(!isFile&&!v){status.textContent='Paste a video URL first.';return}status.textContent='Your input is ready in this prototype. Connect the PeakCut backend and authorised media processing before clips can be generated.';status.classList.add('show')});
+</script>
+</body>
+</html>
